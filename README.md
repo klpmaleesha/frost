@@ -48,7 +48,7 @@ npm run registry
 npx shadcn@latest add http://127.0.0.1:5174/r/button.json
 ```
 
-Each registry item includes its source closure, Frost, CSS and declared runtime dependencies, under your configured UI alias in an `avyntora` subfolder. Deploy the `dist` directory for a public registry; the explorer generates commands from its current origin. No npm package or public site has been published.
+Each registry item includes its source closure, Frost, CSS and declared runtime dependencies, under your configured UI alias in an `avyntora` subfolder. Deploy the `dist` directory for a public registry; the explorer generates commands from its current origin. Browse components in the [live explorer](https://frost.avyntora.com/components/).
 
 ## Build a local package
 
