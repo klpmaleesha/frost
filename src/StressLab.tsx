@@ -1,7 +1,16 @@
 import {usePreference} from './preferences';
 import {useEffect,useRef,useState,type RefObject} from 'react';
 import {ArrowRight,Search,X} from 'lucide-react';
-import {Button,Card,CardHeader,CardTitle,CardContent,Input,Textarea,Slider,Switch,Dialog,DialogTrigger,DialogContent,DialogClose,Popover,PopoverTrigger,PopoverContent,DropdownMenu,DropdownMenuTrigger,DropdownMenuContent,DropdownMenuItem,FrostScene,FrostSurface,FrostMorph,useFrost,useFrostTelemetry,defaultFrostConfig,type FrostConfig,type FrostSceneKind,type FrostMaterial,type FrostDiagnostic} from './components';
+import {Button} from './components/button';
+import {Card,CardHeader,CardTitle,CardContent} from './components/card';
+import {Input} from './components/input';
+import {Textarea} from './components/textarea';
+import {Slider} from './components/slider';
+import {Switch} from './components/switch';
+import {Dialog,DialogTrigger,DialogContent,DialogClose} from './components/dialog';
+import {Popover,PopoverTrigger,PopoverContent} from './components/popover';
+import {DropdownMenu,DropdownMenuTrigger,DropdownMenuContent,DropdownMenuItem} from './components/dropdown-menu';
+import {FrostScene,FrostSurface,FrostMorph,useFrost,useFrostTelemetry,defaultFrostConfig,type FrostConfig,type FrostSceneKind,type FrostMaterial,type FrostDiagnostic} from './components/frost';
 function EngineState({probe}:{probe:RefObject<HTMLButtonElement|null>}){const engine=useFrost(),stats=useFrostTelemetry(),[diagnostics,setDiagnostics]=useState('null');useEffect(()=>{const timer=setInterval(()=>{if(probe.current)setDiagnostics(JSON.stringify(engine?.inspect(probe.current),null,2))},250);return()=>clearInterval(timer)},[engine,probe]);return <><div className="stress-metrics"><span>{stats.surfaces} surfaces</span><span>{stats.active} active</span><span>{stats.fps||'Idle'} {stats.fps?'fps':''}</span><span>{stats.reducedMotion?'Reduced motion':'Motion available'}</span></div><pre className="engine-diagnostics" aria-label="Actual renderer state">{diagnostics}</pre></>;}
 export function StressLab({config,patch}:{config:FrostConfig;patch:(v:Partial<FrostConfig>)=>void}){
  const[kind,setKind]=usePreference<FrostSceneKind>('frost:stress:scene','grid'),[theme,setTheme]=usePreference('frost:stress:theme','system'),[value,setValue]=useState([47]),[note,setNote]=useState('A steady caret. A little room to think.'),[saved,setSaved]=useState(''),[open,setOpen]=useState<string|null>(null),[expanded,setExpanded]=useState(false),[detail,setDetail]=useState(false),[error,setError]=useState(''),[menu,setMenu]=useState('No action selected'),[moving,setMoving]=useState(false),[baseline,setBaseline]=useState(false);

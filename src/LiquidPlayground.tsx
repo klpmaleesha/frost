@@ -1,7 +1,18 @@
 import {usePreference} from './preferences';
 import {useRef,useState} from 'react';
 import {ArrowRight,Move} from 'lucide-react';
-import {Button,Input,Slider,Switch,Tabs,TabsList,TabsTrigger,TabsContent,Progress,Accordion,AccordionItem,toast,Popover,PopoverTrigger,PopoverContent,Dialog,DialogTrigger,DialogContent,DialogClose,Select,FrostProvider,FrostScene,FrostSurface,useFrost,type FrostConfig} from './components';
+import {Button} from './components/button';
+import {Input} from './components/input';
+import {Slider} from './components/slider';
+import {Switch} from './components/switch';
+import {Tabs,TabsList,TabsTrigger,TabsContent} from './components/tabs';
+import {Progress} from './components/progress';
+import {Accordion,AccordionItem} from './components/accordion';
+import {toast} from './components/toast';
+import {Popover,PopoverTrigger,PopoverContent} from './components/popover';
+import {Dialog,DialogTrigger,DialogContent,DialogClose} from './components/dialog';
+import {Select} from './components/select';
+import {FrostProvider,FrostScene,FrostSurface,useFrost,type FrostConfig} from './components/frost';
 
 export function LiquidPlayground({config,patch}:{config:FrostConfig;patch:(value:Partial<FrostConfig>)=>void}){
  const[count,setCount]=useState(0),[value,setValue]=useState([45]),[name,setName]=useState('A little more fluid'),[open,setOpen]=useState(false),[error,setError]=useState(''),[loading,setLoading]=useState(false),[scene,setScene]=usePreference<'light'|'dark'|'grid'|'photo'>('frost:liquid:scene','grid'),[isolated,setIsolated]=useState(true);

@@ -48,7 +48,7 @@ export class LiquidField {
 /** Decorative DOM-compatible shading. Never captures the pointer or paints content. */
 export class LiquidLayer {
  readonly canvas:HTMLCanvasElement;private scratch:HTMLCanvasElement;private context:CanvasRenderingContext2D|null;private painted=false;private pixels:ImageData|null=null;
- constructor(readonly el:HTMLElement){this.canvas=document.createElement('canvas');this.canvas.className='frost-liquid-canvas';this.canvas.setAttribute('aria-hidden','true');this.canvas.style.pointerEvents='none';this.context=this.canvas.getContext('2d');this.scratch=document.createElement('canvas');el.prepend(this.canvas);}
+ constructor(readonly el:HTMLElement){this.canvas=document.createElement('canvas');this.canvas.className='frost-liquid-canvas';this.canvas.setAttribute('aria-hidden','true');this.canvas.style.pointerEvents='none';this.context=null;try{this.context=this.canvas.getContext('2d')}catch{/* The CSS shell remains available. */}this.scratch=document.createElement('canvas');el.prepend(this.canvas);}
  paint(field:LiquidField,gain:number){
   if(!this.context)return;const cols=field.columns,rows=field.rows;
   if(this.scratch.width!==cols)this.scratch.width=cols;if(this.scratch.height!==rows)this.scratch.height=rows;

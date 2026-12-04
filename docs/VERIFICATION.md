@@ -41,3 +41,26 @@ Charts retain their explicit measured width inside Recharts' zero-width measurem
 The shader refracts supplied scenes, not arbitrary live DOM or another glass shell's framebuffer. General DOM and portal overlaps use CSS diffusion with controlled opacity. Size, thickness, elevation, pressure, and elastic responses are perceptual approximations, not physically validated simulation or native Apple rendering.
 
 Coverage does not promise every upstream shadcn variant or identical APIs. Example applications use local state; no persistence, authentication, or email service is connected. An actual shadcn CLI install of Button, Input, Dialog, Textarea, and NativeSelect into a separate consumer succeeded, and its TypeScript and Vite builds passed. The local source installer and all 68 copied examples also type-check. Real mobile hardware, screen readers, and wider browser coverage remain release work.
+
+## December 4, 2026: rendering and usability audit
+
+Moved DOM background diffusion onto its owning surface. A child backdrop layer beneath an opacity-animated parent could show sharp background text despite declaring blur. Decorative material layers now provide texture, lighting and depth separately. The CSS build also needed prefixed declarations before their standard counterparts and explicit CSS targets: the minifier otherwise retained only `-webkit-backdrop-filter`, leaving Chrome production surfaces without diffusion. Both website and library builds preserve the two forms.
+
+The optical enhancement stays hidden until it paints a valid frame. Graphics initialization failures, loading/failed photographs, stale image callbacks and context restoration retain the CSS material. Unsupported backdrop filtering uses a readable solid surface. Checkbox, radio, switch and semantic action fills use DOM material so the renderer cannot overwrite their selected contrast. Mixed checkboxes work in controlled and uncontrolled forms.
+
+Rebuilt mobile site navigation and guide navigation as focus-managed popovers. A compact searchable, grouped component picker replaces the long expanded mobile reference rail. Removed legacy navigation selectors that hid links on narrow screens. Fixed the mobile guide picker's inherited desktop offset. Added a route error boundary and limited preview dependency scanning to the application entry point.
+
+Other repairs cover disabled link activation, accidental auxiliary-button form submission, invalid table page sizes, carousel keys while editing, keyboard pressure released after focus moves, touch contact tracking, invalid saved engine configuration and unstable extreme spring settings. The shared spring now uses a closed-form damped solution.
+
+Verification:
+
+- 45 development checks passed, including the 68-family visual/geometry audit, overflow, overlays, charts, keyboard/touch tasks, reduced motion, accessibility, optics and physics.
+- After the last mobile guide positioning correction, all 10 focused usability checks passed again, including an explicit article/non-overlap assertion.
+- All three production browser checks passed after fixing CSS emission. Website build: 99 addressable pages. Library build and declarations passed. All 68 copied examples and a separate transitive source installation type-checked.
+- The animated DOM material was photographed over a fine black/white pattern. Pixel variance inside the glass was 3.25 versus 1956.93 in the unblurred reference. This tests actual diffusion, beyond checking a CSS declaration.
+- Actual in-app browser review confirmed diffused background text in the mobile menu, a clear mobile introduction layout and visible dashboard checkbox marks. Automated navigation covered widths 320, 390, 616 and 820; selected checkbox foreground contrast exceeded 4.5:1 in both themes.
+- Fault injection covered thrown graphics initialization, unsupported backdrop effects, failed image loading and stale image callbacks. These are simulated failures in Chrome, not a substitute for testing every browser engine.
+
+Current measurements supersede the older values above. Headless Chrome 158 on Windows, local Vite server, two-worker suite: 298 pointer-task frame samples, median 8.3ms, p95 8.6ms, zero reported long tasks, 65 recognized / 9 enhanced surfaces. Shape task at 1440 × 1000: 464 samples, median 16.6ms, p95 25.1ms, three reported long tasks (largest 61ms), zero background texture uploads. These measurements do not establish input latency or universal smoothness. Real mobile devices, Safari/Firefox rendering, assistive technology and performance under sustained graphics load still require further verification.
+
+The CSS isolation model is described in the [Filter Effects Level 2 specification](https://drafts.csswg.org/filter-effects-2/#backdrop-root). Refraction remains limited to supplied scenes; arbitrary live DOM uses browser diffusion and perceptual material layers.

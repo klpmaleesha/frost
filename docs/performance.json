@@ -1,10 +1,10 @@
 {
-  "samples": 175,
-  "medianMs": 16.69999999999891,
-  "p95Ms": 16.80000000000109,
+  "samples": 298,
+  "medianMs": 8.300000000000182,
+  "p95Ms": 8.600000000000364,
   "longTasks": 0,
   "largestLongTaskMs": 0,
-  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
   "surfaces": 65,
-  "enhancedSurfaces": 12
+  "enhancedSurfaces": 9
 }

@@ -3,15 +3,15 @@ export interface SpringState { position: number; velocity: number }
 export interface SpringConfig { stiffness: number; damping: number; mass: number }
 export const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(max, value));
 export function springStep(state: SpringState, target: number, delta: number, config: SpringConfig): SpringState {
-  // Semi-implicit Euler with bounded substeps remains stable after dropped frames.
-  const steps = Math.max(1, Math.ceil(Math.min(delta, .064) / .008));
-  const dt = Math.min(delta, .064) / steps;
-  let { position, velocity } = state;
-  for (let i=0; i<steps; i++) {
-    velocity += ((target-position)*config.stiffness - config.damping*velocity) / Math.max(.05,config.mass) * dt;
-    position += velocity * dt;
-  }
-  return { position, velocity };
+  // Closed-form integration avoids instability at small mass / high damping.
+  const dt=Number.isFinite(delta)?clamp(delta,0,.064):0,mass=Number.isFinite(config.mass)?Math.max(.05,config.mass):1;
+  const stiffness=Number.isFinite(config.stiffness)?Math.max(0,config.stiffness):240,damping=Number.isFinite(config.damping)?Math.max(0,config.damping):26;
+  const destination=Number.isFinite(target)?target:0,position=Number.isFinite(state.position)?state.position:destination,velocity=Number.isFinite(state.velocity)?state.velocity:0;
+  const y=position-destination,decay=damping/(2*mass),frequency=stiffness/mass,discriminant=decay*decay-frequency;
+  if(!dt)return {position,velocity};
+  if(discriminant<-.000001){const w=Math.sqrt(-discriminant),e=Math.exp(-decay*dt),c=Math.cos(w*dt),s=Math.sin(w*dt);return {position:destination+e*(y*c+(velocity+decay*y)/w*s),velocity:e*(velocity*c-(decay*velocity+frequency*y)/w*s)}}
+  if(discriminant>.000001){const root=Math.sqrt(discriminant),r1=-frequency/(decay+root),r2=-decay-root,a=(velocity-r2*y)/(r1-r2),b=y-a,e1=Math.exp(r1*dt),e2=Math.exp(r2*dt);return {position:destination+a*e1+b*e2,velocity:r1*a*e1+r2*b*e2}}
+  const e=Math.exp(-decay*dt),b=velocity+decay*y;return {position:destination+e*(y+b*dt),velocity:e*(velocity-decay*b*dt)};
 }
 export function resist(distance: number, limit: number, resistance = 1) {
   return Math.tanh(distance / Math.max(1,limit) / Math.max(.1,resistance)) * limit;

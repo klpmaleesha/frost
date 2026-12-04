@@ -49,7 +49,7 @@ test('nested providers isolate material and portalled overlays',async({page})=>{
 test('fallback material remains frosted on ordinary DOM and replaced native controls',async({page})=>{
  await page.goto('/playground/stress/');const note=page.getByLabel('Your note',{exact:true});await note.scrollIntoViewIfNeeded();await note.fill('Native textarea content stays editable.');
  const shell=page.locator('.av-textarea-wrap').first();await expect(shell).toHaveAttribute('data-frost','');expect(await note.evaluate(el=>el.querySelectorAll('canvas').length)).toBe(0);
- const material=await shell.evaluate(el=>{const s=getComputedStyle(el,'::before');return{blur:s.backdropFilter,texture:s.backgroundImage,body:s.backgroundColor}});expect(material.blur).toContain('blur(');expect(material.texture).toContain('data:image/png');expect(material.body).not.toBe('rgba(0, 0, 0, 0)');
+ const material=await shell.evaluate(el=>{const s=getComputedStyle(el,'::before');return{blur:getComputedStyle(el).backdropFilter,texture:s.backgroundImage,body:s.backgroundColor}});expect(material.blur).toContain('blur(');expect(material.texture).toContain('data:image/png');expect(material.body).not.toBe('rgba(0, 0, 0, 0)');
  await page.goto('/components/native-select/');const select=page.locator('.collection-demo select').first();await expect(select).toBeVisible();await expect(select.locator('..')).toHaveAttribute('data-frost','');expect(await select.evaluate(el=>el.querySelectorAll('canvas').length)).toBe(0);
  await page.screenshot({path:'test-results/frost-native-controls.png'});
 });

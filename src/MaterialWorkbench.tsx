@@ -1,7 +1,14 @@
 import {usePreference} from './preferences';
 import {useEffect,useState} from 'react';
 import {ArrowUpRight,Layers,Pause,Play,Settings2,Fingerprint} from 'lucide-react';
-import {Button,Input,Slider,Popover,PopoverTrigger,PopoverContent,Dialog,DialogTrigger,DialogContent,DialogClose,Switch,toast,defaultFrostConfig,useFrost,useFrostTelemetry,type FrostConfig} from './components';
+import {Button} from './components/button';
+import {Input} from './components/input';
+import {Slider} from './components/slider';
+import {Popover,PopoverTrigger,PopoverContent} from './components/popover';
+import {Dialog,DialogTrigger,DialogContent,DialogClose} from './components/dialog';
+import {Switch} from './components/switch';
+import {toast} from './components/toast';
+import {defaultFrostConfig,useFrost,useFrostTelemetry,type FrostConfig} from './components/frost';
 function Telemetry(){const s=useFrostTelemetry();return <div className="telemetry"><span>● {s.active?'Responding':'At rest'}</span><span>{s.surfaces} surfaces</span><span>{s.fps?`${s.fps} fps`:'Scheduler asleep'}</span><span>{s.prediction}ms prediction</span></div>}
 export function MaterialWorkbench({config,patch,accent,setAccent}:{config:FrostConfig;patch:(v:Partial<FrostConfig>)=>void;accent:string;setAccent:(v:string)=>void}){
 const[mode,setMode]=usePreference('frost:lab:mode','live'),[background,setBackground]=usePreference('frost:lab:background','photo'),[value,setValue]=useState([62]),[text,setText]=useState(''),[count,setCount]=useState(0),[paused,setPaused]=useState(false),[open,setOpen]=useState(false);const engine=useFrost();const setConfig=(value:FrostConfig)=>patch(value);

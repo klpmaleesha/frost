@@ -1,12 +1,12 @@
 {
   "task": "12 interrupted shell expansions/collapses at 90ms intervals",
-  "samples": 399,
-  "medianMs": 16.699999999999818,
-  "p95Ms": 18.199999999999818,
-  "longTasks": 1,
-  "largestLongTaskMs": 50,
+  "samples": 464,
+  "medianMs": 16.59999999999991,
+  "p95Ms": 25.100000000000364,
+  "longTasks": 3,
+  "largestLongTaskMs": 61,
   "backgroundTextureUploads": 0,
-  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
   "viewport": [
     1440,
     1000
