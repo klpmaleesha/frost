@@ -90,3 +90,98 @@
 .component-picker-group>a:hover,.component-picker-group>a[aria-current],.component-picker-group>a:focus-visible{background:var(--av-subtle)}.component-picker-group>a:focus-visible{outline:2px solid var(--av-ring);outline-offset:-2px}.picker-empty{font-size:14px;color:var(--av-muted);padding:12px}
 .component-navigation .component-search{min-height:44px}.component-navigation .component-search input{font-size:13px}.component-navigation-body>select{width:100%;min-height:40px;border:1px solid var(--av-border);border-radius:8px;padding:6px 10px;margin:10px 0;background:var(--av-surface);color:var(--av-text);font:inherit}
 @media(max-width:760px){.component-page .component-navigation{display:none}.component-picker{display:block;margin-bottom:24px}.component-page .component-document{padding-top:0}.component-page .component-explorer{gap:0}.docs-sidebar.frost-surface{inset:auto}}
+
+.site-action{border-color:transparent;background:var(--av-subtle)}
+.site-action.primary{background:var(--av-text);color:var(--av-bg)}
+
+/* Component reference: an open canvas, a quiet rail, and one generous material study. */
+.site-main:focus{outline:none}
+.component-page{padding:48px 40px 64px}
+.component-page .component-explorer{grid-template-columns:208px minmax(0,1fr);gap:48px;border:0;border-radius:0;background:transparent;overflow:visible}
+.component-page .component-navigation{top:128px;padding:0;border:0;max-height:none;overflow:visible}
+.component-page .component-navigation-body{display:flex;flex-direction:column;max-height:calc(100dvh - 160px);gap:20px}
+.component-page .component-navigation-body>select{display:none}
+.component-page .component-search{border:0;border-radius:12px;background:var(--av-subtle);padding:12px;flex-shrink:0}
+.component-page .component-search input{font:inherit;font-size:13px}
+.component-page .component-navigation nav{height:auto;max-height:none;overflow-y:auto;min-height:0;scrollbar-width:thin;overscroll-behavior:contain;padding-right:8px}
+.component-rail-group{margin:0 0 24px}
+.component-rail-group h2{font:500 11px/1.5 'DM Sans',sans-serif;color:var(--av-muted);margin:0 12px 8px;letter-spacing:0}
+.component-rail-group>a{display:flex;align-items:center;min-height:40px;padding:8px 12px;border-radius:10px;font-size:13px;color:var(--av-muted)}
+.component-rail-group>a:hover,.component-rail-group>a[aria-current]{background:var(--av-subtle);color:var(--av-text)}
+.component-page .component-document{padding:0}
+.component-page .component-document-heading{align-items:center;margin-bottom:12px}
+.component-page .component-document-heading h1{font-size:clamp(36px,4vw,52px);line-height:1.08;letter-spacing:-1.6px;margin:12px 0 0}
+.component-page .component-document-heading>div>span{font:500 12px/1.5 'DM Sans',sans-serif;color:var(--av-muted)}
+.component-page .document-status{font:11px/1.5 'DM Sans',sans-serif;white-space:nowrap}
+.component-intro{font-size:14px;line-height:1.8;color:var(--av-muted);max-width:64ch;margin:0 0 28px}
+.component-page .collection-preview{border:0;border-radius:24px;padding:24px;min-height:360px;background:color-mix(in srgb,var(--av-subtle) 65%,var(--av-bg));display:flex;flex-direction:column}
+.component-page .collection-preview.preview-dark{background:#101014}
+.component-page .collection-preview.preview-photo{background:linear-gradient(#18182044,#18182044),url('/material-landscape.jpg') center/cover}
+.component-page .collection-preview-tools{font:12px/1.5 'DM Sans',sans-serif;color:var(--av-muted)}
+.component-page .collection-preview-tools select{border:0;border-radius:8px;padding:8px 10px;font:inherit;background:var(--av-bg);color:var(--av-text);max-width:150px}
+.component-page .collection-demo{flex:1;width:100%;max-width:560px;margin:28px auto;min-height:220px;justify-content:center}
+.component-page .demo-chart,.component-page .demo-data-table,.component-page .demo-table{max-width:100%}
+.component-page .install-line{border:0;border-radius:12px;background:var(--av-subtle);padding:14px 16px;margin-top:16px;gap:12px}
+.component-page .install-line code{font:11px/1.7 ui-monospace,monospace;overflow:auto;white-space:nowrap;scrollbar-width:thin}
+.component-page .install-line .copy-action{font-size:0;min-width:32px;min-height:32px;justify-content:center}
+.component-page .documentation-tabs{margin-top:32px;margin-bottom:16px}
+.component-page .documentation-tabs .av-tabs-list{background:transparent;gap:8px;padding:0}
+.component-page .documentation-tabs .av-tabs-trigger{font-size:13px;min-height:40px;padding:10px 16px}
+.component-page .source-heading{border:0;border-radius:14px 14px 0 0;background:var(--av-subtle);padding:14px 20px;font-size:12px}
+.component-page .component-source{border:0;border-radius:0 0 14px 14px;background:color-mix(in srgb,var(--av-subtle) 45%,var(--av-bg));padding:20px;font:12px/1.9 ui-monospace,monospace;max-height:440px}
+.component-page .source-note{font-size:12px;line-height:1.8;margin:16px 0;color:var(--av-muted)}
+@media(max-width:1000px){
+ .component-page{padding:32px 24px 48px}
+ .component-page .component-explorer{grid-template-columns:minmax(0,1fr);gap:0}
+ .component-page .component-navigation{display:none}
+ .component-picker{display:block;margin-bottom:32px}
+ .component-picker-trigger.av-button{min-height:56px;padding:12px 16px}
+ .component-page .component-document-heading h1{font-size:40px}
+}
+@media(max-width:480px){
+ .component-page{padding:24px 20px 40px}
+ .component-picker{margin-bottom:28px}
+ .component-page .component-document-heading h1{font-size:36px}
+ .component-page .document-status{display:none}
+ .component-page .collection-preview{padding:20px;border-radius:20px;min-height:320px}
+ .component-page .collection-demo{min-height:200px;margin:24px auto}
+ .component-page .source-heading{padding:12px 16px;font-size:11px}
+ .component-page .component-source{padding:16px;font-size:11px}
+ .component-intro{font-size:13px}
+}
+
+.component-page :is(.demo-tooltip,.demo-button,.demo-popover) .av-button{align-self:flex-start;justify-self:start}
+
+.mobile-site-navigation nav>a:hover,.mobile-site-navigation nav>a:focus-visible,.mobile-site-navigation nav>a[aria-current],.guide-picker-menu nav>a[aria-current],.guide-picker-menu nav>a:hover,.component-picker-group>a:hover,.component-picker-group>a[aria-current]{background:color-mix(in srgb,var(--av-text) 7%,transparent)}
+
+/* The documentation is built from the same library material as its examples. */
+.site-header .site-nav>a[aria-current],.mobile-site-navigation nav>a[aria-current],.mobile-site-navigation nav>a:hover{--frost-fill:color-mix(in srgb,var(--av-text) 7%,transparent)}
+.site-header .site-nav>a{padding:10px 14px;min-height:40px;font-weight:400}
+.component-page .collection-preview.frost-scene{overflow:hidden}
+.component-page .component-code{padding:0;border-radius:18px;--frost-fill:rgb(var(--frost-body)/.38)}
+.component-page .component-code .av-code-header{padding:14px 20px;background:transparent;border:0;font-size:12px}
+.component-page .component-code .component-source{background:transparent;box-shadow:none}
+.component-page .component-code .av-code-header .av-button{width:36px;height:36px;min-height:36px;padding:0}
+.component-page .copy-action.av-button{width:auto;min-width:32px;min-height:32px;padding:6px}
+.docs-code{padding:0;--frost-fill:rgb(var(--frost-body)/.42);border-radius:18px;min-width:0;max-width:100%}
+.docs-code .av-code-header{padding:12px 16px;font-size:12px}
+.docs-code pre{padding:20px;font:12px/1.9 ui-monospace,monospace;overflow:auto;max-width:100%;max-height:480px}
+
+.component-page .component-navigation-body>.av-field:has([aria-label="Component category"]){display:none}
+.component-search>.av-field{flex:1;min-width:0}
+.component-page .component-search{padding:0;background:transparent}
+.component-page .collection-preview-tools>.av-field{width:150px;max-width:50%}
+.component-page .collection-preview-tools .av-native-select{height:36px;font-size:12px;padding:0 12px}
+.lab.frost-surface,.inspector.frost-surface{padding:0;--frost-fill:rgb(var(--frost-body)/.42)}
+.playground-page button.av-button{font-size:12px}
+.lab-header{min-height:64px;height:auto;gap:12px;flex-wrap:wrap;padding:12px 16px}
+.modes .av-button{min-height:32px;padding:6px 10px;font-size:11px}
+.playground-page .av-button[aria-pressed=true],.playground-page .av-button.active{--frost-fill:color-mix(in srgb,var(--av-text) 8%,transparent)}
+.inspector .av-input-wrap,.stress-controls .av-input-wrap,.liquid-settings .av-input-wrap{min-width:0}
+.inspector .av-field,.stress-controls .av-field,.liquid-settings .av-field{width:100%;min-width:0}
+.inspector input.av-input[type=range],.stress-controls input.av-input[type=range],.liquid-settings input.av-input[type=range]{padding:0 10px;min-height:36px;height:36px;margin:0}
+.inspector input.av-input[type=color],.stress-controls input.av-input[type=color]{height:36px;padding:6px;max-width:100%}
+.stress-controls .av-native-select,.liquid-settings .av-native-select{height:36px;font-size:12px}
+.component-page .component-navigation.frost-surface{padding:12px;border-radius:18px;--frost-fill:rgb(var(--frost-body)/.22)}
+.docs-sidebar nav>a[aria-current],.component-rail-group>a[aria-current]{background:color-mix(in srgb,var(--av-text) 7%,transparent)}
+.edge-study-tools .av-checkbox-row,.stress-toolbar .av-checkbox-row{align-items:center}

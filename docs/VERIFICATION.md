@@ -64,3 +64,23 @@ Verification:
 Current measurements supersede the older values above. Headless Chrome 158 on Windows, local Vite server, two-worker suite: 298 pointer-task frame samples, median 8.3ms, p95 8.6ms, zero reported long tasks, 65 recognized / 9 enhanced surfaces. Shape task at 1440 × 1000: 464 samples, median 16.6ms, p95 25.1ms, three reported long tasks (largest 61ms), zero background texture uploads. These measurements do not establish input latency or universal smoothness. Real mobile devices, Safari/Firefox rendering, assistive technology and performance under sustained graphics load still require further verification.
 
 The CSS isolation model is described in the [Filter Effects Level 2 specification](https://drafts.csswg.org/filter-effects-2/#backdrop-root). Refraction remains limited to supplied scenes; arbitrary live DOM uses browser diffusion and perceptual material layers.
+
+## Borderless material and in-place navigation follow-up
+
+Removed the masked perimeter stroke, narrow inset rim lines, returning button hover borders and active-tab borders. Pointer focus and decorative liquid recovery do not draw an outline. Keyboard focus and forced-color focus remain explicit accessibility treatments. Supplied-scene optics use a much quieter grazing reflection, retaining shape and transmitted-background behavior. Standard WebKit tap highlights are transparent; editable text selection remains native.
+
+The component reference now uses an open canvas with a grouped desktop rail and a larger demonstration stage. At widths through 1000px it uses the searchable picker, avoiding compressed desktop labels and nested rail scrollbars. Source and installation panels use spacing and surface tone rather than outlined containers.
+
+Internal links now update through browser history without reloading the document or remounting the shared material provider. Native anchors retain modified-click, new-tab, external-link and download behavior. Direct URLs continue to have physical production pages. Back/forward navigation and titles update. A keyboard regression caught during integration was fixed with explicit picker focus restoration after dismissal.
+
+Dark tooltips now use the material foreground instead of the old inverse tooltip foreground; their arrows match the surface, and they appear above modal layers. Explicit light scopes reset the full light token set under dark ancestors. The Material Lab's pale button uses a matching dark foreground. Menu selection uses a low-alpha tint within its parent glass rather than an opaque tile.
+
+The broad run passed 48 of 49 tests and exposed the picker focus regression. After its repair, all 15 focused usability/navigation tests passed, including the original failing check and the additional light-scope/transparent-selection case. These checks cover widths 320/796/1000/1280, actual document identity across page/component changes, back/forward, keyboard focus, dark tooltip visibility, transparent selected-row paint and border absence during hover, press and liquid recovery. Existing catalog, chart, overlay, dragging, geometry and accessibility checks passed in the broad run. Build and production checks are reported with the release rather than inferred from these development results.
+
+The shared rim renderer derives its reflection from rounded distance and surface orientation. Its brightest band sits inside the edge and falls off into the face. The browser-blurred material also softens the tint boundary. In supplied scenes the compressed background stays diffused through the rim. The GPU and canvas fallback render local light over the same curved profile. Arbitrary DOM uses backdrop diffusion.
+
+Page and component scrollbars use the shared glass. The page thumb supports pointer capture, arrow and page keys, Home and End. Native wheel and touch scrolling still work. Toast paint has its own layer, leaving Sonner in control of stacking and gestures. Tabs and OTP use a short focus marker inside the current control, with a translucent fill for selection.
+
+The isolated shape benchmark in Chrome 159 on Windows at 1440 × 1000 captured 555 frames during 12 interrupted transitions. The median was 8.4 ms and p95 was 25.1 ms, with one 52 ms long task and zero background texture uploads. This is a local desktop result. Safari, Firefox, and physical mobile hardware remain unverified.
+
+The concurrent suite recorded 49.9 ms p95 for the same shape task. Of 57 development checks, 56 passed on the full run. The remaining check exposed a signed zero with deformation disabled. After resetting the spring state directly in that mode, the context-loss and restoration check passed three consecutive isolated runs.

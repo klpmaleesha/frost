@@ -1,15 +1,11 @@
-# Frost project checkpoint — December 4, 2026
+# Frost project checkpoint
 
-Workspace: `C:/Users/klpma/Documents/ChatGPT/Avyntora`. Branch `main`.
+Workspace `C:/Users/klpma/Documents/ChatGPT/Avyntora`, branch `main`.
 
-Current work fixes the shared glass fallback, Chrome production blur, mobile site/guide/component navigation, selected checkbox contrast, disabled controls, form safety, carousel editing, invalid saved settings and spring stability. See `docs/VERIFICATION.md` for evidence and limits.
+The preview at http://127.0.0.1:5174/ is running. The in-app browser shows Input OTP on the photographic background. The shared edge now fades into the frosted face. The scrollbar, flatter component reference, in-place navigation, dark tooltip and toast fixes are integrated. The edge comparison is at /playground/edges/.
 
-Validation: 45 development checks passed; all 10 focused checks passed again after the final guide offset correction; three production checks passed after the CSS minification repair. Site and library builds passed, as did all 68 copied examples and transitive source installation. Raw logs are under ignored `verification/current-audit/`.
+Chrome verified the component catalog, layouts, overlays, edges and scrollbar. A single signed-zero failure from the broad run was addressed by clearing flex directly when deformation is disabled. Check current build and regression results under the ignored verification/current-audit/ directory. Keep the preview running.
 
-Preview server remains at http://127.0.0.1:5174/. Do not stop it while the user is reviewing. The in-app browser tab 3 shows the dashboard with corrected checkmarks; its normal viewport is 616 × 893.
+The main branch is linked to Vercel at frost.avyntora.com. Verify the commit and active deployment before reporting publication. Leave the unrelated untracked paper-android/ directory untouched.
 
-Release status: changes prepared locally; final documentation build, Git commit/push and hosted verification still pending at checkpoint creation. Remote: `https://github.com/klpmaleesha/frost.git`; main pushes trigger Vercel. Hosting was previously authorized. Do not claim deployment until verified. Git Credential Manager works; do not repeat GitHub sign-in. Never print stored credentials.
-
-Keep unrelated untracked `paper-android/` untouched and unstaged. Current source changes and generated registry entries belong to this audit. No external messages are authorized. No subagents requested.
-
-Known limitations: actual Safari/Firefox and mobile hardware are not tested. Unsupported effects receive a readable solid fallback. The optical renderer refracts supplied scenes, not arbitrary DOM. Shape-task p95 was 25.1ms with three long tasks; do not claim universal smoothness or physically accurate liquid simulation.
+The browser handles arbitrary DOM diffusion. The renderer displaces supplied images and generated scenes. Safari, Firefox and physical mobile hardware remain unverified.

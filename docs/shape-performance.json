@@ -1,14 +1,21 @@
 {
   "task": "12 interrupted shell expansions/collapses at 90ms intervals",
-  "samples": 464,
-  "medianMs": 16.59999999999991,
-  "p95Ms": 25.100000000000364,
-  "longTasks": 3,
-  "largestLongTaskMs": 61,
+  "samples": 322,
+  "medianMs": 16.800000000000182,
+  "p95Ms": 49.899999999999636,
+  "longTasks": 7,
+  "largestLongTaskMs": 80,
   "backgroundTextureUploads": 0,
-  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
   "viewport": [
     1440,
     1000
-  ]
+  ],
+  "renderer": {
+    "gpuRenderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "edgeBackend": "shared-gpu",
+    "scenes": 1,
+    "surfaces": 3,
+    "contextLost": false
+  }
 }
