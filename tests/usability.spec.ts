@@ -1,3 +1,4 @@
+import {chooseOption} from './choose-option';
 import {test,expect} from '@playwright/test';
 import {writeFile} from 'node:fs/promises';
 import {springStep} from '../src/components/frost-physics';
@@ -69,7 +70,7 @@ test('disabled links, mixed checkboxes, auxiliary buttons, and carousel typing s
 });
 
 test('failed photographs retain DOM frost and stale failures cannot replace a new grid',async({page})=>{
- await page.route('**/material-landscape.jpg',route=>route.fulfill({status:404,body:''}));await page.goto('/playground/liquid/');await page.getByLabel('Liquid background').selectOption('photo');const surface=page.locator('.liquid-main-button');await expect(surface).toHaveAttribute('data-frost-renderer','css');await page.getByRole('button',{name:'Switch to dark theme',exact:true}).click();await expect(surface).toHaveAttribute('data-frost-renderer','css');expect(await surface.evaluate(el=>getComputedStyle(el).backdropFilter)).toContain('blur(');await page.getByLabel('Liquid background').selectOption('grid');await expect(surface).toHaveAttribute('data-frost-renderer','webgl');
+ await page.route('**/material-landscape.jpg',route=>route.fulfill({status:404,body:''}));await page.goto('/playground/liquid/');await chooseOption(page,"Liquid background","Photography");const surface=page.locator('.liquid-main-button');await expect(surface).toHaveAttribute('data-frost-renderer','css');await page.getByRole('button',{name:'Switch to dark theme',exact:true}).click();await expect(surface).toHaveAttribute('data-frost-renderer','css');expect(await surface.evaluate(el=>getComputedStyle(el).backdropFilter)).toContain('blur(');await chooseOption(page,'Liquid background','Fine grid');await expect(surface).toHaveAttribute('data-frost-renderer','webgl');
 });
 
 test('spring settings remain finite at small mass and extreme damping across frame rates',()=>{for(const config of [{stiffness:1200,damping:150,mass:.05},{stiffness:1200,damping:1,mass:.05},{stiffness:0,damping:0,mass:1}]){const results=[];for(const hz of [30,60,120]){let state={position:0,velocity:2};for(let frame=0;frame<hz*2;frame++){state=springStep(state,1,1/hz,config);expect(Number.isFinite(state.position)&&Number.isFinite(state.velocity)).toBe(true)}results.push(state.position)}expect(Math.max(...results)-Math.min(...results)).toBeLessThan(.000001)}});

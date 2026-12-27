@@ -1,3 +1,29 @@
 'use client';
 import { useRef, useEffect, type HTMLAttributes } from 'react';
-export function MessageScroller({children,className='',...props}:HTMLAttributes<HTMLDivElement>){const ref=useRef<HTMLDivElement>(null);const pinned=useRef(true);useEffect(()=>{const el=ref.current;if(el&&pinned.current)el.scrollTop=el.scrollHeight;},[children]);return <div ref={ref} role="log" aria-live="polite" className={`av-message-scroller ${className}`} onScroll={e=>{const el=e.currentTarget;pinned.current=el.scrollHeight-el.scrollTop-el.clientHeight<48}} {...props}>{children}</div>;}
+import { ScrollArea } from './scroll-area';
+
+export function MessageScroller({children,className='',onScroll,...props}:HTMLAttributes<HTMLDivElement>){
+ const ref=useRef<HTMLDivElement>(null);
+ const pinned=useRef(true);
+ useEffect(()=>{
+  const viewport=ref.current;
+  if(viewport&&pinned.current)viewport.scrollTop=viewport.scrollHeight;
+ },[children]);
+ return (
+  <ScrollArea orientation="vertical" type="auto" viewportProps={{
+   role:'log',
+   'aria-live':'polite',
+   tabIndex:0,
+   ...props,
+   ref,
+   className:`av-message-scroller ${className}`,
+   onScroll:event=>{
+    const viewport=event.currentTarget;
+    pinned.current=viewport.scrollHeight-viewport.scrollTop-viewport.clientHeight<48;
+    onScroll?.(event);
+   }
+  }}>
+   <div className="av-message-scroller-content">{children}</div>
+  </ScrollArea>
+ );
+}

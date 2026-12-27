@@ -1,3 +1,4 @@
+import {chooseOption} from './choose-option';
 import {test,expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import {MotionPredictor,springStep,resist} from '../src/components/frost-physics';
@@ -22,9 +23,9 @@ test('local lighting tracks reversals without moving the button or leaving stuck
  expect(await b.boundingBox()).toEqual(before);expect(await b.evaluate(el=>parseFloat((el as HTMLElement).style.getPropertyValue('--frost-pressure')||'0'))).toBeLessThan(.01);await expect(page.locator('.telemetry')).toContainText('Scheduler asleep');
 });
 test('comparison modes, backgrounds and solid fallbacks work',async({page})=>{
- await page.goto('/__test/all/');const backgrounds=page.getByRole('group',{name:'Preview background'});for(const name of ['Photography','Typography','Plain','Graphite']){await backgrounds.getByRole('button',{name,exact:true}).click();await expect(backgrounds.getByRole('button',{name,exact:true})).toHaveAttribute('aria-pressed','true');}
+ await page.goto('/playground/material/');const backgrounds=page.getByRole('group',{name:'Preview background'});for(const name of ['Photography','Typography','Plain','Graphite']){await backgrounds.getByRole('button',{name,exact:true}).click();await expect(backgrounds.getByRole('button',{name,exact:true})).toHaveAttribute('aria-pressed','true');}
  for(const name of ['Flat','Static glass','Living glass']){await page.getByRole('button',{name,exact:true}).click();await expect(page.getByRole('button',{name,exact:true})).toHaveAttribute('aria-pressed','true');}
- await page.getByLabel('Rendering quality',{exact:true}).selectOption('solid');expect(await page.getByRole('button',{name:'Feel the difference'}).evaluate(el=>getComputedStyle(el).backdropFilter)).toBe('none');
+ await chooseOption(page,"Rendering quality","Solid / high contrast");expect(await page.getByRole('button',{name:'Feel the difference'}).evaluate(el=>getComputedStyle(el).backdropFilter)).toBe('none');
  await page.screenshot({path:'test-results/material-lab-desktop.png',fullPage:true});
 });
 test('reduced motion and touch retain usable controls; mobile does not overflow',async({browser})=>{

@@ -2,7 +2,26 @@
 import { ScrollArea as P } from 'radix-ui';
 import {useEffect,useLayoutEffect,useRef,useState,type ComponentProps} from 'react';
 import {FrostSurface,useFrost} from './frost';
-export function ScrollArea({children,className='',...props}:ComponentProps<typeof P.Root>){return <P.Root className={`av-scroll-area ${className}`} {...props}><P.Viewport className="av-scroll-viewport">{children}</P.Viewport><P.Scrollbar orientation="vertical" className="av-scrollbar"><P.Thumb asChild><FrostSurface className="av-scroll-thumb" material="clear"/></P.Thumb></P.Scrollbar><P.Scrollbar orientation="horizontal" className="av-scrollbar"><P.Thumb asChild><FrostSurface className="av-scroll-thumb" material="clear"/></P.Thumb></P.Scrollbar><P.Corner/></P.Root>;}
+interface ScrollAreaProps extends ComponentProps<typeof P.Root> {
+ orientation?: 'vertical' | 'horizontal' | 'both';
+ viewportProps?: ComponentProps<typeof P.Viewport>;
+}
+
+export function ScrollArea({children,className='',orientation='both',viewportProps,...props}:ScrollAreaProps){
+ const {className:viewportClassName='',...viewport}=viewportProps ?? {};
+ return (
+  <P.Root className={`av-scroll-area ${className}`} {...props}>
+   <P.Viewport {...viewport} className={`av-scroll-viewport ${viewportClassName}`}>{children}</P.Viewport>
+   {orientation!=='horizontal' && <P.Scrollbar orientation="vertical" className="av-scrollbar">
+    <P.Thumb asChild><FrostSurface className="av-scroll-thumb" material="clear"/></P.Thumb>
+   </P.Scrollbar>}
+   {orientation!=='vertical' && <P.Scrollbar orientation="horizontal" className="av-scrollbar">
+    <P.Thumb asChild><FrostSurface className="av-scroll-thumb" material="clear"/></P.Thumb>
+   </P.Scrollbar>}
+   {orientation==='both' && <P.Corner/>}
+  </P.Root>
+ );
+}
 
 /** Optional page-level scrollbar. Native page scrolling, keys and touch scrolling remain intact. */
 export function DocumentScrollbar({controls='page-content',label='Page scroll'}:{controls?:string;label?:string}){

@@ -57,6 +57,37 @@ test('documentation tabs have no perimeter ring and still show keyboard focus',a
  expect(await readMarker()).toMatchObject({outline:'none',marker:'""',height:'2px'});
 });
 
+test('preview controls and message scrollbar use Frost surfaces',async({page})=>{
+ await page.setViewportSize({width:619,height:686});
+ await page.addInitScript(()=>localStorage.setItem('frost-theme','dark'));
+ await page.goto('/components/message-scroller/');
+ const trigger=page.getByRole('combobox',{name:'Component preview background',exact:true});
+ await expect(trigger).toHaveAttribute('data-frost','');
+ expect(await trigger.evaluate(el=>getComputedStyle(el).backgroundColor)).toBe('rgba(0, 0, 0, 0)');
+ await trigger.press('ArrowDown');
+ const menu=page.getByRole('listbox');
+ await expect(menu).toHaveAttribute('data-frost','');
+ await expect(menu.getByRole('option',{name:'Dark',exact:true})).toBeVisible();
+ await page.keyboard.press('Escape');
+ await expect(trigger).toBeFocused();
+ await trigger.click();
+ await menu.getByRole('option',{name:'Dark',exact:true}).click();
+ await expect(page.locator('.collection-preview')).toHaveClass(/preview-dark/);
+
+ const log=page.getByRole('log');
+ const add=page.getByRole('button',{name:'Add a message',exact:true});
+ for(let i=0;i<5;i++)await add.click();
+ const thumb=page.locator('.demo-message-scroller .av-scroll-thumb');
+ await expect(thumb).toBeVisible();
+ await expect(thumb).toHaveAttribute('data-frost','');
+ await expect.poll(()=>log.evaluate(el=>el.scrollHeight-el.clientHeight-el.scrollTop)).toBeLessThanOrEqual(2);
+ await log.press('Home');
+ await expect.poll(()=>log.evaluate(el=>el.scrollTop)).toBe(0);
+ await add.click();
+ await expect.poll(()=>log.evaluate(el=>el.scrollTop)).toBe(0);
+ await page.screenshot({path:'test-results/frosted-preview-controls.png'});
+});
+
 test('light scenes reset dark inherited tokens and navigation selection remains translucent',async({page})=>{
  await page.addInitScript(()=>localStorage.setItem('frost-theme','dark'));await page.setViewportSize({width:796,height:901});await page.goto('/playground/material/');
  await page.getByRole('button',{name:'Plain',exact:true}).click();const stage=page.locator('.stage');await expect(stage).toHaveAttribute('data-theme','light');

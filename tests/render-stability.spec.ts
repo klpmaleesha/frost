@@ -1,3 +1,4 @@
+import {chooseOption} from './choose-option';
 import {test,expect} from '@playwright/test';
 import {encodeWaveHeight,packWavePixels} from '../src/components/frost-wave';
 
@@ -17,8 +18,8 @@ test('DOM liquid shading remains low contrast and returns to a fully clear layer
 });
 
 test('photographic component optics initialize and leave no stale paint after changing backgrounds',async({page})=>{
- await page.goto('/components/alert-dialog/');await page.getByLabel('Component preview background').selectOption('photo');const button=page.getByRole('button',{name:'Review action',exact:true});await expect(button).toHaveAttribute('data-frost-renderer','webgl');
+ await page.goto('/components/alert-dialog/');await chooseOption(page,"Component preview background","Photography");const button=page.getByRole('button',{name:'Review action',exact:true});await expect(button).toHaveAttribute('data-frost-renderer','webgl');
  await button.click();const dialog=page.getByRole('alertdialog');await expect(dialog).toBeVisible();await dialog.getByRole('button',{name:'Keep it',exact:true}).click();await expect(dialog).not.toBeVisible();
  await page.screenshot({path:'test-results/photographic-curved-frost.png'});
- await page.getByLabel('Component preview background').selectOption('neutral');await expect(button).toHaveAttribute('data-frost-renderer','css');await expect(page.locator('.collection-preview > .frost-scene-canvas')).toHaveCount(0);expect(await button.evaluate(el=>getComputedStyle(el).backdropFilter)).toContain('blur(');
+ await chooseOption(page,"Component preview background","Application");await expect(button).toHaveAttribute('data-frost-renderer','css');await expect(page.locator('.collection-preview > .frost-scene-canvas')).toHaveCount(0);expect(await button.evaluate(el=>getComputedStyle(el).backdropFilter)).toContain('blur(');
 });
